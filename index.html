@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MAUROS VERSION: PWA v142 | 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
+<!-- MAUROS VERSION: PWA v143 | 2026-12-03 | Skladište: pregled Na polici / Fali / Na putu, mreža bolida na polici, popis Fali s kupcima; baza sama uzima bolid s police za novu narudžbu | v142: 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
@@ -176,6 +176,11 @@ input,select,textarea{font:inherit;color:var(--ink)}
 .bcard.bimam{background:#ecfdf3;border:1px solid #86efac}.bcard.bnemam{background:#fef2f2;border:1px solid #fca5a5}
 .row.bimam{background:#ecfdf3;box-shadow:inset 4px 0 0 #22c55e}.row.bnemam{background:#fef2f2;box-shadow:inset 4px 0 0 #f87171}
 @media (prefers-color-scheme: dark){.bcard.bimam,.row.bimam{background:#10301d}.bcard.bnemam,.row.bnemam{background:#3a1513}.bcard.bimam{border-color:#166534}.bcard.bnemam{border-color:#7f1d1d}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.shelf .sb{background:var(--card);border:1px solid var(--line);border-radius:var(--rs);padding:10px 12px;box-shadow:var(--shadow)}
+.shelf .sb .q{font-size:26px;font-weight:800;letter-spacing:-.8px;color:var(--green);line-height:1}
+.shelf .sb .n{font-weight:650;font-size:13.5px;margin-top:6px;line-height:1.2}.shelf .sb .g{font-size:12px;color:var(--mute)}
+.falirow .av{font-weight:800}
 .imtg{border:0;font:inherit;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;color:#fff;cursor:pointer}.imtg.on{background:#16a34a}.imtg.off{background:#ef4444}
 /* v130: Radim sad */
 .bcard.radim{background:var(--rdBg);border:2px solid var(--rdLine)}
@@ -326,7 +331,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 /* ═════════ OSNOVA ═════════ */
 const SB = 'https://pmryofebuyjmaopbmtzz.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcnlvZmVidXlqbWFvcGJtdHp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3Nzc4NjAsImV4cCI6MjA5NjM1Mzg2MH0.8gvDMDzfUN7mmTv-WpUoYac_YcUdNiMeX0ZV_RNlgqw';
-const VERSION = 'v142';
+const VERSION = 'v143';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
@@ -692,6 +697,8 @@ function blPill(o) {
   if (b.stanje === 'put') return pill('🚚 bolid ' + (b.eta ? dmS(b.eta) : 'na putu'), 'blue');
   return pill('🛒 naruči bolid', 'red');
 }
+// v143: kupci (narudžbe) koji čekaju bolid – nemaju oznaku Imam
+const cekaju = (vozac, godina) => (D.ob || []).filter(b => b.vozac === vozac && b.bolid_godina === godina && b.stanje !== 'ugradjen').map(b => D.orders.find(x => x.id === b.id)).filter(Boolean);
 const kupciZa = (vozac, godina) => (D.ob || []).filter(b => b.vozac === vozac && b.bolid_godina === godina && b.stanje === 'naruci').map(b => { const o = D.orders.find(x => x.id === b.id); return o ? oname(o) : null; }).filter(Boolean);
 // v130: narudžbe na kojima sad radiš (orders.radim = 'Da')
 const isRadim = o => o.radim === 'Da' && !done(o);
@@ -1151,6 +1158,26 @@ function renderStock() {
   const buy = D.stanje.filter(s => s.treba_kupiti > 0).length, put = D.nabava.filter(n => n.status === 'Naručeno' || n.status === 'Poslano');
   $('#subtitle').textContent = (buy ? buy + ' za kupiti · ' : 'sve pokriveno · ') + put.reduce((s, n) => s + (n.kolicina || 1), 0) + ' kom na putu';
   let html = '<div class="seg">' + [['bolidi', 'Bolidi'], ['nabava', 'Nabava'], ['zaliha', 'Zaliha']].map(([k, l]) => '<button class="' + (stockSeg === k ? 'on' : '') + '" data-seg="' + k + '">' + l + '</button>').join('') + '</div>';
+  if (stockSeg === 'bolidi' && !stockQ) {
+    // v143: pregled – što imam na polici i što fali
+    const shelf = D.stanje.filter(s => s.na_zalihi > 0).sort((a, b) => b.na_zalihi - a.na_zalihi || String(a.vozac).localeCompare(b.vozac));
+    const fali = D.stanje.map(s => Object.assign({}, s, { fali: Math.max(0, s.rezervirano - s.na_zalihi) })).filter(s => s.fali > 0).sort((a, b) => b.fali - a.fali || String(a.vozac).localeCompare(b.vozac));
+    const sum = (l, k) => l.reduce((t, x) => t + (x[k] || 0), 0);
+    const naPutu = fali.reduce((t, s) => t + Math.min(s.fali, s.na_putu || 0), 0), kupiti = sum(fali, 'treba_kupiti');
+    html += '<div class="sec" style="margin-top:6px"><div class="kpis k4" style="grid-template-columns:1fr 1fr 1fr">'
+      + '<div class="kpi"><div class="l">Na polici</div><div class="v green">' + sum(shelf, 'na_zalihi') + '</div><div class="s">' + shelf.length + ' vrsta, slobodno</div></div>'
+      + '<div class="kpi"><div class="l">Fali</div><div class="v ' + (fali.length ? 'red' : 'green') + '">' + sum(fali, 'fali') + '</div><div class="s">narudžbi bez bolida</div></div>'
+      + '<div class="kpi"><div class="l">Na putu</div><div class="v blue">' + naPutu + '</div><div class="s">' + (kupiti ? 'kupiti još ' + kupiti : 'ništa za kupiti') + '</div></div>'
+      + '</div></div>';
+    html += '<div class="sec"><div class="sec-h"><h2>📦 Na polici</h2></div>' + (shelf.length ? '<div class="shelf">' + shelf.map(s => '<div class="sb"><div class="q">' + s.na_zalihi + '</div><div class="n">' + esc(s.vozac) + '</div><div class="g">' + esc(s.godina) + '</div></div>').join('') + '</div>' : '<div class="card"><div class="empty">Polica je prazna</div></div>') + '</div>';
+    html += '<div class="sec"><div class="sec-h"><h2>⚠️ Fali · ' + sum(fali, 'fali') + '</h2></div><div class="card">' + (fali.length ? fali.map(s => {
+        const k = cekaju(s.vozac, s.godina).map(oname);
+        return '<div class="row falirow"><div class="av" style="background:var(--redBg);color:var(--red)">' + s.fali + '</div><div class="rm"><div class="rt"><b>' + esc(s.vozac) + '</b><span class="price">' + esc(s.godina) + '</span></div>'
+          + '<div class="pills">' + (s.na_putu ? pill('🚚 na putu ' + s.na_putu + (s.eta ? ' · ' + new Date(s.eta).toLocaleDateString('hr-HR', { day: 'numeric', month: 'numeric' }) : ''), 'blue') : '') + (s.treba_kupiti > 0 ? pill('KUPITI ' + s.treba_kupiti, 'red') : '') + '</div>'
+          + (k.length ? '<div class="rs" style="margin-top:4px">čekaju: ' + esc(k.join(', ')) + '</div>' : '') + '</div></div>';
+      }).join('') : '<div class="empty">Ništa ne fali 🎉</div>') + '</div></div>';
+    html += '<div class="sec"><div class="sec-h"><h2>Svi bolidi</h2></div></div>';
+  }
   if (stockSeg === 'bolidi') {
     const l = D.stanje.filter(s => !stockQ || (s.vozac + ' ' + s.godina).toLowerCase().includes(stockQ))
       .sort((a, b) => (b.treba_kupiti - a.treba_kupiti) || (a.slobodno - b.slobodno) || String(a.vozac).localeCompare(b.vozac));
