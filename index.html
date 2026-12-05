@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MAUROS VERSION: PWA v143 | 2026-12-03 | Skladište: pregled Na polici / Fali / Na putu, mreža bolida na polici, popis Fali s kupcima; baza sama uzima bolid s police za novu narudžbu | v142: 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
+<!-- MAUROS VERSION: PWA v144 | 2026-12-05 | Ploča: kartica uvijek istog rasporeda (cijena + datum → HS · Bolid · 3D → poruka posvete), pretraga po tekstu posvete (ploča i narudžbe) | v143: 2026-12-03 | Skladište: pregled Na polici / Fali / Na putu, mreža bolida na polici, popis Fali s kupcima; baza sama uzima bolid s police za novu narudžbu | v142: 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
@@ -127,6 +127,20 @@ input,select,textarea{font:inherit;color:var(--ink)}
 .bhead .cnt{color:var(--mute);font-weight:600}
 .bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:9px;box-shadow:var(--shadow);position:relative;text-align:left;width:100%;display:block}
 .bcard:active{transform:scale(.985)}
+.bline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.bprice{font-weight:800;font-size:17px;letter-spacing:-.3px}
+.bdate{font-size:13px;font-weight:600;color:var(--ink2)}
+.bparts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.bp{text-align:center;font-size:12px;font-weight:700;padding:5px 2px;border-radius:10px;background:var(--card2);color:var(--mute);border:1px solid var(--line)}
+.bp.on{background:var(--greenBg);color:var(--green);border-color:var(--green)}
+.bp.na{opacity:.45}
+.bposv{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7d6;border:1px solid #f5d565;color:#3d2e00;font-size:14px;font-weight:600;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+.bposv .k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a16207;margin-bottom:2px}
+.bposv.miss{background:#fef2f2;border-color:#fca5a5;color:#991b1b}.bposv.miss .k{color:#dc2626}
+.bposv.none{background:transparent;border:1px dashed var(--line);color:var(--mute);font-weight:500;font-size:12.5px;padding:5px 10px}
+.bposv mark{background:#fde047;color:inherit;border-radius:3px;padding:0 1px}
+@media (prefers-color-scheme: dark){.bposv{background:#3a3110;border-color:#a16207;color:#fde68a}.bposv .k{color:#facc15}.bposv.miss{background:#3a1513;border-color:#7f1d1d;color:#fecaca}}
+.bcard .pills{margin-top:8px}
 .bcard .more-btn{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:10px;color:var(--mute);font-size:18px}
 .pager{display:flex;justify-content:center;gap:5px;padding:2px 0 6px}
 .pager i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:all .2s}
@@ -331,7 +345,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 /* ═════════ OSNOVA ═════════ */
 const SB = 'https://pmryofebuyjmaopbmtzz.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcnlvZmVidXlqbWFvcGJtdHp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3Nzc4NjAsImV4cCI6MjA5NjM1Mzg2MH0.8gvDMDzfUN7mmTv-WpUoYac_YcUdNiMeX0ZV_RNlgqw';
-const VERSION = 'v143';
+const VERSION = 'v144';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
@@ -922,7 +936,7 @@ function renderOrders() {
   const v = $('#v-orders');
   $('#subtitle').textContent = D.orders.length + ' ukupno · ' + D.orders.filter(o => !done(o)).length + ' aktivnih';
   if (!v.querySelector('.search')) {
-    v.innerHTML = '<div class="search"><span>🔍</span><input id="oq" type="search" placeholder="Kupac, vozač, staza, tracking…" autocomplete="off"></div>'
+    v.innerHTML = '<div class="search"><span>🔍</span><input id="oq" type="search" placeholder="Kupac, vozač, posveta, tracking…" autocomplete="off"></div>'
       + '<div class="hscroll" id="ostat"></div><div class="hscroll" id="oqf"></div><div id="olist"></div>';
     $('#oq').addEventListener('input', e => { OS.q = e.target.value.toLowerCase(); OS.limit = 120; drawOrderList(); });
   }
@@ -938,7 +952,7 @@ function renderOrders() {
 function drawOrderList() {
   let l = D.orders.filter(o => OS.status === 'sve' ? true : OS.status === 'aktivne' ? !done(o) : o.status === OS.status);
   if (OS.qf) l = l.filter(QF[OS.qf].f);
-  if (OS.q) l = l.filter(o => [o.fullname, o.name, o.vozac, o.staza, o.godina, o.okvir, o.tracking, o.tel, o.email, o.grad, o.note, o.kuglice, o.privjesci, o.boxnow].join(' ').toLowerCase().includes(OS.q));
+  if (OS.q) l = l.filter(o => [o.fullname, o.name, o.vozac, o.staza, o.godina, o.okvir, o.tracking, o.tel, o.email, o.grad, o.note, o.kuglice, o.privjesci, o.boxnow, o.posveta_tekst, o.tekst].join(' ').toLowerCase().includes(OS.q)); // v144: posveta
   l.sort(OS.sort === 'rok' ? byRok : (a, b) => (created(b) || 0) - (created(a) || 0));
   const sum = l.reduce((s, o) => s + num(o.cijena), 0);
   $('#olist').innerHTML = '<div class="note" style="margin:0 20px 8px">' + l.length + ' narudžbi · ' + eur2(sum) + (OS.qf ? ' · filter: ' + QF[OS.qf].l : '') + '</div>'
@@ -1088,7 +1102,7 @@ let bQ = '';
 const fold = x => String(x == null ? '' : x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 function bMatch(o) {
   if (!bQ) return true;
-  const hay = fold([o.fullname, o.name, o.dostava_ime, o.tel, o.email, o.adresa, o.ulica, o.grad, o.pbr, o.boxnow, o.boxnow_locker_id, o.tracking, o.vozac, o.staza, o.godina, o.okvir, o.kuglice, o.privjesci, o.id].join(' '));
+  const hay = fold([o.fullname, o.name, o.dostava_ime, o.tel, o.email, o.adresa, o.ulica, o.grad, o.pbr, o.boxnow, o.boxnow_locker_id, o.tracking, o.vozac, o.staza, o.godina, o.okvir, o.kuglice, o.privjesci, o.id, o.posveta_tekst, o.tekst].join(' ')); // v144: i poruka posvete
   const words = fold(bQ).split(/\s+/).filter(Boolean);
   const digits = bQ.replace(/\D/g, '');
   const telD = String(o.tel || '').replace(/\D/g, '');
@@ -1099,7 +1113,7 @@ function renderBoard() {
   const v = $('#v-board');
   $('#subtitle').textContent = 'Povuci lijevo/desno · drži karticu za status';
   if (!$('#bsearch')) {
-    v.innerHTML = '<div class="search" id="bsearch"><span>🔍</span><input id="bq" type="search" placeholder="Ime, mobitel, adresa, paketomat, tracking…" autocomplete="off" enterkeyhint="search"></div><div id="bbody"></div>';
+    v.innerHTML = '<div class="search" id="bsearch"><span>🔍</span><input id="bq" type="search" placeholder="Ime, mobitel, posveta, paketomat, tracking…" autocomplete="off" enterkeyhint="search"></div><div id="bbody"></div>';
     let tq; $('#bq').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { bQ = e.target.value.trim(); bJump = true; renderBoard(); }, 150); });
     $('#bq').value = bQ;
   }
@@ -1142,13 +1156,36 @@ function markBoard() {
   document.querySelectorAll('.pager i').forEach((c, i) => c.classList.toggle('on', i === bIdx));
   const on = document.querySelector('#bchips .chip.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
 }
+// v144: kartica na ploči uvijek istog rasporeda: cijena + datum → HS · Bolid · 3D → poruka posvete → ostale oznake
+const dFull = d => d ? d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear() + '.' : '—';
+const posvetaTxt = o => String(o.posveta_tekst || '').trim();
+function posvetaBox(o) {
+  const t = posvetaTxt(o);
+  if (t) return '<div class="bposv"><span class="k">✍️ Posveta</span>' + hiQ(t) + '</div>';
+  if (o.posveta === 'Da') return '<div class="bposv miss"><span class="k">✍️ Posveta</span>DA – tekst nije upisan!</div>';
+  return '<div class="bposv none">✍️ Bez posvete</div>';
+}
+// označi traženi pojam u posveti (pretraga na ploči)
+function hiQ(t) {
+  if (!bQ) return esc(t);
+  const f = [...t].map(c => fold(c).slice(0, 1) || c).join(''), hit = new Array(t.length).fill(false);
+  fold(bQ).split(/\s+/).filter(w => w.length > 1).forEach(w => { let i = f.indexOf(w); while (i >= 0) { for (let k = i; k < i + w.length; k++) hit[k] = true; i = f.indexOf(w, i + w.length); } });
+  let out = '', on = false;
+  [...t].forEach((c, k) => { if (hit[k] !== on) { out += hit[k] ? '<mark>' : '</mark>'; on = hit[k]; } out += esc(c); });
+  return out + (on ? '</mark>' : '');
+}
+const bParts = o => '<div class="bparts">' + PARTS.map(([f, i]) => { const l = f === 'hs_print' ? 'HS' : f === 'print3d' ? '3D' : 'Bolid'; const on = o[f] === 'Da'; return '<span class="bp' + (on ? ' on' : '') + (isFrame(o) ? '' : ' na') + '">' + i + ' ' + l + (on ? ' ✓' : '') + '</span>'; }).join('') + '</div>';
 function bcard(o) {
   const sub = [o.vozac, short(o.staza), o.godina].filter(Boolean).join(' · ') || o.kuglice || o.privjesci || '';
+  const extra = (isRadim(o) ? rdPill : '') + imTg(o) + rokPill(o) + bnPill(o) + paidPill(o) + blPill(o);
   return '<div class="bcard' + (isRadim(o) ? ' radim' : '') + bCls(o) + '" data-card="' + esc(o.id) + '" role="button"><button class="more-btn" data-move="' + esc(o.id) + '" aria-label="Status">⋯</button>'
     + '<div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)">' + esc(prod(o)) + '</div>'
     + '<div style="font-weight:650;font-size:15px;margin-top:2px;padding-right:30px">' + esc(oname(o)) + '</div>'
-    + (sub ? '<div class="rs">' + esc(sub) + '</div>' : '')
-    + '<div class="pills">' + (isRadim(o) ? rdPill : '') + imTg(o) + '<span class="pill">' + eur2(o.cijena) + '</span>' + rokPill(o) + bnPill(o) + paidPill(o) + blPill(o) + partsPills(o) + '</div></div>';
+    + '<div class="rs">' + esc(sub || '—') + '</div>'
+    + '<div class="bline"><span class="bprice">' + eur2(o.cijena) + '</span><span class="bdate">📅 ' + dFull(created(o)) + '</span></div>'
+    + bParts(o)
+    + posvetaBox(o)
+    + (extra ? '<div class="pills">' + extra + '</div>' : '') + '</div>';
 }
 
 /* ── SKLADIŠTE ── */

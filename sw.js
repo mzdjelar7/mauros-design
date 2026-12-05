@@ -1,6 +1,6 @@
-// MaurOS PWA v143 – service worker
+// MaurOS PWA v144 – service worker
 // Uvijek prvo mreža bez HTTP cachea (nova verzija odmah), cache samo kad nema interneta. Supabase se NE cacheira.
-const CACHE = 'mauros-pwa-v143';
+const CACHE = 'mauros-pwa-v144';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icon-192-v126.png', 'icon-512-v126.png', 'apple-touch-icon-v126.png', 'favicon-v126.png'];
 
 self.addEventListener('install', e => {
