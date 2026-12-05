@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MAUROS VERSION: PWA v146 | 2026-12-05 | Početna: sekcija „🚚 Paketi na putu“ (svi BOX NOW paketi u dostavi i u paketomatu, paketomat, tracking, upozorenje ako status narudžbe nije Završeno) | v145: 2026-12-05 | Ploča: filter „✍️ Samo s posvetom“ ispod pretrage | v144: 2026-12-05 | Ploča: kartica uvijek istog rasporeda (cijena + datum → HS · Bolid · 3D → poruka posvete), pretraga po tekstu posvete (ploča i narudžbe) | v143: 2026-12-03 | Skladište: pregled Na polici / Fali / Na putu, mreža bolida na polici, popis Fali s kupcima; baza sama uzima bolid s police za novu narudžbu | v142: 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
+<!-- MAUROS VERSION: PWA v147 | 2026-12-05 | Početna: kućica „Na putu“ (BOX NOW paketi u dostavi, dodir = popis) uz „U paketomatu“ | v146: sekcija Paketi na putu (zamijenjena kućicom) | v145: 2026-12-05 | Ploča: filter „✍️ Samo s posvetom“ ispod pretrage | v144: 2026-12-05 | Ploča: kartica uvijek istog rasporeda (cijena + datum → HS · Bolid · 3D → poruka posvete), pretraga po tekstu posvete (ploča i narudžbe) | v143: 2026-12-03 | Skladište: pregled Na polici / Fali / Na putu, mreža bolida na polici, popis Fali s kupcima; baza sama uzima bolid s police za novu narudžbu | v142: 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
@@ -348,7 +348,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 /* ═════════ OSNOVA ═════════ */
 const SB = 'https://pmryofebuyjmaopbmtzz.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcnlvZmVidXlqbWFvcGJtdHp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3Nzc4NjAsImV4cCI6MjA5NjM1Mzg2MH0.8gvDMDzfUN7mmTv-WpUoYac_YcUdNiMeX0ZV_RNlgqw';
-const VERSION = 'v146';
+const VERSION = 'v147';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
@@ -740,7 +740,7 @@ const QF = {
   print: { l: 'Čeka print', f: o => o.status === 'Novo' && isFrame(o) && o.paid === 'Da' },
   izrada: { l: 'Za izradu', f: o => (o.status === 'Print poslan' || o.status === 'Priprema' || o.status === 'U izradi' || o.status === 'Radim sad') && o.paid === 'Da' },
   zaposlati: { l: 'Gotovo, nije poslano', f: o => o.status === 'Završeno' && !shipped(o) },
-  dostava: { l: 'U dostavi', f: o => ['in-depot', 'in-transit', 'accepted-for-delivery', 'accepted-to-locker'].includes(bn(o)) && o.status !== 'Isporučeno' },
+  dostava: { l: 'Na putu', f: o => ['in-depot', 'in-transit', 'accepted-for-delivery', 'accepted-to-locker'].includes(bn(o)) && o.status !== 'Isporučeno' },
   paketomat: { l: 'U paketomatu', f: o => bn(o) === 'in-final-destination' },
   bezpaketomata: { l: 'Bez paketomata', f: o => !done(o) && !hasLocker(o) && !/osobno/i.test(String(o.boxnow || '') + String(o.tracking || '')) },
   problem: { l: 'Problem s dostavom', f: o => ['returned', 'expired', 'lost', 'missing'].includes(bn(o)) && o.status !== 'Isporučeno' }
@@ -825,7 +825,7 @@ function renderHome() {
   if (!D.orders.length && loading) { $('#v-home').innerHTML = '<div class="sec">' + '<div class="skel"></div>'.repeat(5) + '</div>'; return; }
   const c = k => D.orders.filter(QF[k].f);
   const unpaid = c('neplaceno'), unpaidSum = unpaid.reduce((s, o) => s + num(o.cijena), 0);
-  const tile = (k, l, v, s, cls) => '<button class="kpi" data-qf="' + k + '"><span class="chev">›</span><div class="l">' + l + '</div><div class="v ' + (cls || '') + '">' + v + '</div><div class="s">' + s + '</div></button>';
+  const tile = (k, l, v, s, cls, st) => '<button class="kpi" data-qf="' + k + '"' + (st ? ' style="' + st + '"' : '') + '><span class="chev">›</span><div class="l">' + l + '</div><div class="v ' + (cls || '') + '">' + v + '</div><div class="s">' + s + '</div></button>';
   const late = c('kasni'), soon = c('uskoro');
   let html = '<div class="sec" style="margin-top:6px"><div class="kpis">'
     + tile('aktivne', 'Aktivne', c('aktivne').length, 'narudžbi u tijeku')
@@ -834,29 +834,14 @@ function renderHome() {
     + tile('uskoro', 'Rok ≤ 3 dana', soon.length, 'nije poslano', soon.length ? 'amber' : '')
     + tile('print', 'Čeka print', c('print').length, 'okviri za HS')
     + tile('izrada', 'Za izradu', c('izrada').length, 'print poslan / priprema / u izradi')
-    + tile('zaposlati', 'Za poslati', c('zaposlati').length, 'završeno, nije poslano', c('zaposlati').length ? 'blue' : '')
-    + tile('paketomat', 'U paketomatu', c('paketomat').length, c('dostava').length + ' u dostavi')
+    + tile('zaposlati', 'Za poslati', c('zaposlati').length, 'završeno, nije poslano', c('zaposlati').length ? 'blue' : '', 'grid-column:1/-1')
+    + tile('dostava', 'Na putu', c('dostava').length, 'paketi u dostavi', c('dostava').length ? 'blue' : '')
+    + tile('paketomat', 'U paketomatu', c('paketomat').length, 'čeka preuzimanje', c('paketomat').length ? 'amber' : '')
     + '</div><button class="btn ghost bnsync" style="margin-top:10px" onclick="syncBoxnow()">🔄 Osvježi BOX NOW statuse</button>'
     + '<div class="note" style="text-align:center">' + (LS.get('m5_bnsync', null) ? 'Zadnja provjera ' + new Date(LS.get('m5_bnsync')).toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' }) + ' · ' : '') + 'automatski svaki sat</div></div>';
   // v130: radim sad
   const rd = c('radim').sort(byRok);
   if (rd.length) html += '<div class="sec"><div class="sec-h"><h2>🔨 Radim sad · ' + rd.length + '</h2>' + (rd.length > 6 ? '<a data-qf="radim">Sve ›</a>' : '') + '</div><div class="card">' + rd.slice(0, 6).map(orderRow).join('') + '</div></div>';
-  // v146: paketi na putu
-  const NP = ['in-depot', 'in-transit', 'accepted-for-delivery', 'accepted-to-locker', 'in-final-destination'];
-  const np = D.orders.filter(o => o.tracking && NP.includes(bn(o)) && o.status !== 'Isporučeno' && o.status !== 'Isporuceno' && o.status !== 'Otkazano')
-    .sort((a, b) => String(b.boxnow_updated_at || '').localeCompare(String(a.boxnow_updated_at || '')));
-  if (np.length) {
-    const lok = o => { const m = String(o.boxnow || '').match(/–\s*(?:BOX NOW\s*)?([^,]+)/); return m ? m[1].trim() : (o.grad || ''); };
-    const nU = np.filter(o => bn(o) === 'in-final-destination').length;
-    html += '<div class="sec"><div class="sec-h"><h2>🚚 Paketi na putu · ' + np.length + '</h2>' + (nU ? '<span class="note" style="margin:0">' + nU + ' u paketomatu</span>' : '') + '</div><div class="card">'
-      + np.map(o => { const m = BN[bn(o)] || [bn(o), ''];
-          const sub = [o.vozac, short(o.staza), o.godina].filter(Boolean).join(' · ') || prod(o);
-          const warn = (o.status !== 'Završeno' && o.status !== 'Poslano') ? pill('⚠️ status: ' + esc(o.status || '—'), 'red') : '';
-          return '<button class="row" data-open="' + esc(o.id) + '">' + avatar(o) + '<div class="rm"><div class="rt"><b>' + esc(oname(o)) + '</b><span class="price" style="font-size:12px">' + esc(o.tracking) + '</span></div>'
-            + '<div class="rs">' + esc(sub) + '</div><div class="rs">📍 ' + esc(lok(o)) + '</div>'
-            + '<div class="pills">' + pill('📦 ' + m[0] + bnWhen(o), m[1]) + warn + '</div></div></button>'; }).join('')
-      + '</div></div>';
-  }
   // v132: dnevni izvještaj (narudžbe po datumu kreiranja)
   html += dayCard();
   // v132: obavijesti
