@@ -348,7 +348,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 /* ═════════ OSNOVA ═════════ */
 const SB = 'https://pmryofebuyjmaopbmtzz.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcnlvZmVidXlqbWFvcGJtdHp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3Nzc4NjAsImV4cCI6MjA5NjM1Mzg2MH0.8gvDMDzfUN7mmTv-WpUoYac_YcUdNiMeX0ZV_RNlgqw';
-const VERSION = 'v147';
+const VERSION = 'v148';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
@@ -746,6 +746,10 @@ const QF = {
   problem: { l: 'Problem s dostavom', f: o => ['returned', 'expired', 'lost', 'missing'].includes(bn(o)) && o.status !== 'Isporučeno' }
 };
 const byRok = (a, b) => { const ra = rokInfo(a), rb = rokInfo(b); return (ra ? ra.diff : 9999) - (rb ? rb.diff : 9999); };
+// v148: redoslijed ploče = polje prioritet (desktop povuci-i-ispusti); bez prioriteta na dno, pa po id-u (isto kao desktop)
+const prioN = o => (o.prioritet === null || o.prioritet === undefined || o.prioritet === '') ? 99999 : Number(o.prioritet);
+const idN = o => parseInt(String(o.id).replace('ord_', '')) || 0;
+const byPrio = (a, b) => (prioN(a) - prioN(b)) || (idN(a) - idN(b));
 
 /* ═════════ NAVIGACIJA, SLOJEVI, GESTE ═════════ */
 let tab = 'home';
@@ -1127,7 +1131,7 @@ function renderBoard() {
   const body = $('#bbody');
   const cols = BCOLS.map(s => {
     let l = D.orders.filter(o => o.status === s && bMatch(o));
-    l.sort(s === 'Isporučeno' || s === 'Poslano' ? (a, b) => (created(b) || 0) - (created(a) || 0) : (a, b) => (isRadim(b) - isRadim(a)) || byRok(a, b)); // v130: Radim sad na vrh
+    l.sort(s === 'Isporučeno' || s === 'Poslano' ? (a, b) => (created(b) || 0) - (created(a) || 0) : byPrio); // v148: isti redoslijed kao desktop (orders.prioritet)
     return { s, l, all: l.length };
   });
   const keepScroll = $('#btrack') ? $('#btrack').scrollLeft : null;
