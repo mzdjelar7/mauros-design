@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- MAUROS VERSION: PWA v147 | 2026-12-05 | Početna: kućica „Na putu“ (BOX NOW paketi u dostavi, dodir = popis) uz „U paketomatu“ | v146: sekcija Paketi na putu (zamijenjena kućicom) | v145: 2026-12-05 | Ploča: filter „✍️ Samo s posvetom“ ispod pretrage | v144: 2026-12-05 | Ploča: kartica uvijek istog rasporeda (cijena + datum → HS · Bolid · 3D → poruka posvete), pretraga po tekstu posvete (ploča i narudžbe) | v143: 2026-12-03 | Skladište: pregled Na polici / Fali / Na putu, mreža bolida na polici, popis Fali s kupcima; baza sama uzima bolid s police za novu narudžbu | v142: 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
+<!-- MAUROS VERSION: PWA v149 | 2026-12-17 | Ploča: gumb ⤒ Na vrh na kartici | PWA v147 | 2026-12-05 | Početna: kućica „Na putu“ (BOX NOW paketi u dostavi, dodir = popis) uz „U paketomatu“ | v146: sekcija Paketi na putu (zamijenjena kućicom) | v145: 2026-12-05 | Ploča: filter „✍️ Samo s posvetom“ ispod pretrage | v144: 2026-12-05 | Ploča: kartica uvijek istog rasporeda (cijena + datum → HS · Bolid · 3D → poruka posvete), pretraga po tekstu posvete (ploča i narudžbe) | v143: 2026-12-03 | Skladište: pregled Na polici / Fali / Na putu, mreža bolida na polici, popis Fali s kupcima; baza sama uzima bolid s police za novu narudžbu | v142: 2026-12-03 | 🏎 Imam bolid: kartica svijetlo zeleno/crveno, dodir na 🏎 pali/gasi (orders.bolid_imam) | v141: 2026-12-03 | nova kolona/status PRIPREMA između Print poslan i U izradi | v140: 2026-11-23 | ploča: pretraga (ime, mobitel, adresa, paketomat, tracking, vozač) bez kvačica, skok na prvi stupac s rezultatom | v139: skladište: bolid po narudžbi (orders_bolid) na karticama, kupci uz „kupiti“, nabava kasni, osvježi nakon 🏎 | v138: popravak: zaglavlje narudžbe više nije tamno-zeleno (sukob klase .hero → .rhero) | v137: izvještaj: swipe koji prati prst + animacije, graf po danima (mjesec i dan), dnevni prozor stalne visine, novi hero izgled | v136: izvještaj: ‹ › i swipe po mjesecima/godinama, kalendar dana + dnevni izvještaj (tko je što naručio), vozači/staze sažeto | v135: ploča ostaje na istom mjestu nakon izmjene (stupci ne skaču na vrh) | v134: okvir = 3 dijela: 🖨 HS print · 🏎 Bolid · 🧊 3D staza (oznake na kartici, gumbi u narudžbi) | v133: centar obavijesti (zvonce, povijest svih obavijesti, detalji i dnevnik agenata) | v132: push obavijesti (paketomat / preuzeto / agenti), dnevni izvještaj zarade (danas / jučer / 7 dana) | v131: novi status "Radim sad" (između U izradi i Završeno) | v130: "Radim sad": obojane kartice (orders.radim), sekcija na Početnoj, gumb u narudžbi | v129: gumb Osvježi BOX NOW statuse, vrijeme ulaska u paketomat, jasan status nabave (gumb Označi da je stiglo) | v128: Chat/Profil na Androidu otvara aplikaciju (intent) umjesto praznog prozora | v127: izvještaj: dodir na mjesec u grafu i trake kao filteri; Chat kao pravi link (otvara se odmah) | v126: gumb Chat (Instagram DM / Business Suite inbox) umjesto Nazovi, nove ikone s logom | v125: potpuno nova mobilna aplikacija: siguran red izmjena (ništa se ne briše, šalju se samo promijenjena polja), interaktivna početna, ploča sa swipeom, swipe-back, skladište+nabava, detaljan izvještaj s filterima -->
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
@@ -145,6 +145,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 @media (prefers-color-scheme: dark){.bposv{background:#3a3110;border-color:#a16207;color:#fde68a}.bposv .k{color:#facc15}.bposv.miss{background:#3a1513;border-color:#7f1d1d;color:#fecaca}}
 .bcard .pills{margin-top:8px}
 .bcard .more-btn{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:10px;color:var(--mute);font-size:18px}
+.bcard .top-btn{position:absolute;right:42px;top:6px;width:34px;height:34px;border-radius:10px;color:#2563eb;font-size:18px;font-weight:700;background:rgba(37,99,235,.08)}
 .pager{display:flex;justify-content:center;gap:5px;padding:2px 0 6px}
 .pager i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:all .2s}
 .pager i.on{width:18px;background:var(--ink)}
@@ -348,7 +349,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 /* ═════════ OSNOVA ═════════ */
 const SB = 'https://pmryofebuyjmaopbmtzz.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcnlvZmVidXlqbWFvcGJtdHp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3Nzc4NjAsImV4cCI6MjA5NjM1Mzg2MH0.8gvDMDzfUN7mmTv-WpUoYac_YcUdNiMeX0ZV_RNlgqw';
-const VERSION = 'v148';
+const VERSION = 'v149';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
@@ -723,6 +724,8 @@ const isRadim = o => o.radim === 'Da' && !done(o);
 const bTrazi = o => !!o.vozac && isFrame(o) && ['Novo', 'Print poslan', 'Priprema', 'U izradi', 'Radim sad'].includes(o.status);
 const bCls = o => isRadim(o) || !bTrazi(o) ? '' : o.bolid_imam === 'Da' ? ' bimam' : ' bnemam';
 const imTg = o => bTrazi(o) ? '<button class="imtg ' + (o.bolid_imam === 'Da' ? 'on' : 'off') + '" data-imam="' + esc(o.id) + '">🏎 ' + (o.bolid_imam === 'Da' ? 'Imam' : 'Nemam') + '</button>' : '';
+// v149: „Na vrh“ – kartica skoči na prvo mjesto stupca (prioritet = najmanji − 1, isto polje kao desktop)
+const toTop = id => { const o = D.orders.find(x => x.id === id); if (!o) return; const ps = D.orders.map(x => x.prioritet).filter(p => p !== null && p !== undefined && p !== '').map(Number).filter(n => !isNaN(n)); const np = (ps.length ? Math.min(...ps) : 1) - 1; patchOrder(id, { prioritet: np }); toast('⤒ Na vrhu'); };
 const toggleImam = id => { const o = D.orders.find(x => x.id === id); if (!o) return; const to = o.bolid_imam === 'Da' ? 'Ne' : 'Da'; patchOrder(id, { bolid_imam: to }); toast(to === 'Da' ? '🏎 Imam bolid' : '🏎 Nemam bolid'); };
 const rdPill = '<span class="pill p-rd">🔨 Radim</span>';
 function orderRow(o) {
@@ -1161,6 +1164,7 @@ function renderBoard() {
   tr.addEventListener('touchend', () => clearTimeout(lp));
   tr.addEventListener('click', e => {
     const im = e.target.closest('[data-imam]'); if (im) { e.stopPropagation(); haptic(); toggleImam(im.dataset.imam); return; }
+    const tp = e.target.closest('[data-top]'); if (tp) { e.stopPropagation(); haptic(); toTop(tp.dataset.top); return; }
     const m = e.target.closest('[data-move]'); if (m) { e.stopPropagation(); haptic(); statusSheet(m.dataset.move); return; }
     const c = e.target.closest('[data-card]'); if (!c) return; if (c._lp) { c._lp = false; return; } haptic(); openOrder(c.dataset.card);
   });
@@ -1192,9 +1196,9 @@ const bParts = o => '<div class="bparts">' + PARTS.map(([f, i]) => { const l = f
 function bcard(o) {
   const sub = [o.vozac, short(o.staza), o.godina].filter(Boolean).join(' · ') || o.kuglice || o.privjesci || '';
   const extra = (isRadim(o) ? rdPill : '') + imTg(o) + rokPill(o) + bnPill(o) + paidPill(o) + blPill(o);
-  return '<div class="bcard' + (isRadim(o) ? ' radim' : '') + bCls(o) + '" data-card="' + esc(o.id) + '" role="button"><button class="more-btn" data-move="' + esc(o.id) + '" aria-label="Status">⋯</button>'
+  return '<div class="bcard' + (isRadim(o) ? ' radim' : '') + bCls(o) + '" data-card="' + esc(o.id) + '" role="button"><button class="more-btn" data-move="' + esc(o.id) + '" aria-label="Status">⋯</button><button class="top-btn" data-top="' + esc(o.id) + '" aria-label="Stavi na vrh" title="Stavi na vrh">⤒</button>'
     + '<div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)">' + esc(prod(o)) + '</div>'
-    + '<div style="font-weight:650;font-size:15px;margin-top:2px;padding-right:30px">' + esc(oname(o)) + '</div>'
+    + '<div style="font-weight:650;font-size:15px;margin-top:2px;padding-right:76px">' + esc(oname(o)) + '</div>'
     + '<div class="rs">' + esc(sub || '—') + '</div>'
     + '<div class="bline"><span class="bprice">' + eur2(o.cijena) + '</span><span class="bdate">📅 ' + dFull(created(o)) + '</span></div>'
     + bParts(o)
